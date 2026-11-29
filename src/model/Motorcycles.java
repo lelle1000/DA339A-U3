@@ -2,7 +2,7 @@ package model;
 
 /**
  * A motorcycle in the store. The price is caluclated from the mc-type, its engine size and colors.
- * @author Linus & Yehor
+ * @author Linus
  */
 public class Motorcycles extends Items {
     
@@ -13,12 +13,12 @@ public class Motorcycles extends Items {
 
     /**
      * Creates a new motorcycle and calculates its price
-     * @param product name of the motorcycle (Inherited from @Items)
+     * @param productName name of the motorcycle (Inherited from @Items)
      * @param engineSizeInCC the engine size in cubic centimeters. Negative values set to 0.
      * @param type the type of motorcycle. If null, enum @Normal from MCTypes is used.
      * @param color1 the first color. If its null, enum @uncolored from Colors is used.
      * @param color2 the first second. If its null, enum @uncolored from Colors is used.
-     * @author Linus & Yehor
+     * @author Linus
      */
     public Motorcycles(String productName, int engineSizeInCC, MCTypes type, Colors color1, Colors color2) {
         super(productName, 0);
@@ -31,16 +31,16 @@ public class Motorcycles extends Items {
     /**
      * Returns the type of the motorcycle
      * @return the motorcycle type
-     * @author Linus & Yehor
+     * @author Linus
      */
     public MCTypes getType() {
         return type;
     }
 
     /**
-     * Returns the type of the motorcycle
+     * Sets the type of the motorcycle
      * @param type sets the new type. If null, enum Normal from @MCTypes is used.
-     * @author Linus & Yehor
+     * @author Linus
      */
     public void setType(MCTypes type) {
         this.type = (type == null) ? MCTypes.normal : type;
@@ -49,7 +49,7 @@ public class Motorcycles extends Items {
     /**
      * Returns the first clor of the motorcycle
      * @return the first color
-     * @author Linus & Yehor
+     * @author Linus
      */
     public Colors getColor1() {
         return color1;
@@ -58,7 +58,7 @@ public class Motorcycles extends Items {
     /**
      * Returns the second clor of the motorcycle
      * @return the second color
-     * @author Linus & Yehor
+     * @author Linus
      */
     public Colors getColor2() {
         return color2;
@@ -68,7 +68,7 @@ public class Motorcycles extends Items {
      * Sets both colors of the motorcycle
      * @param color1 the first color. If null, enum uncolored from @Colors is used.
      * @param color2 the second color. If null, enum uncolored from @Colors is used.
-     * @author Linus & Yehor
+     * @author Linus
      */
     public void setColors (Colors color1, Colors color2) {
         this.color1 = (color1 == null) ? Colors.uncolored : color1;
@@ -78,16 +78,16 @@ public class Motorcycles extends Items {
     /**
      * Returns the engine size of the motorcycle.
      * @return the engine size in cubic centimeters
-     * @author Linus & Yehor
+     * @author Linus
      */
     public int getEngineSizeInCC() {
         return engineSizeInCC;
     }
 
     /**
-     * Seths the engine size of the motorcycle
+     * Sets the engine size of the motorcycle
      * @param engineSizeInCC the new engine size in cubic centimeters. Negative values set to 0.
-     * @author Linus & Yehor
+     * @author Linus
      */
     public void setEngineSizeInCC(int engineSizeInCC) {
         this.engineSizeInCC = (engineSizeInCC < 0) ? 0 : engineSizeInCC;
@@ -98,7 +98,7 @@ public class Motorcycles extends Items {
      * The extra cost is 30 Swedish crowns per cubic centimeter
      * of the engine size
      * @return the caluclated price in Swedish crowns
-     * @author Linus & Yehor
+     * @author Linus
      */
     @Override
     public int calculatePrice() {
@@ -133,7 +133,7 @@ public class Motorcycles extends Items {
      * Returns the extra cost of a given color
      * @param color the color to get the cost for. If null return 0
      * @return the cost of the color in Swedish crowns
-     * @author Linus & Yehor
+     * @author Linus
      */
     private int colorCost(Colors color) {
         if (color == null) {
@@ -157,7 +157,7 @@ public class Motorcycles extends Items {
     /**
      * Returns the stringified representation of the motorcycle object
      * @return a string with name, engine size, type, color and price.
-     * @author Linus & Yehor
+     * @author Linus
      */
     @Override
     public String toString() {

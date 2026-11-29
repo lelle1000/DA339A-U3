@@ -9,7 +9,7 @@ import view.MainFrame;
 /**  
  * The controller of the application. Connects everything to the GUI such as the model classes and etc. 
  * Handles the button presses, keeps track of the menus, the curent order, the order history and updates the GUI accordingly.
- * @author Yehor och Linus
+ * @author Yehor
 */
 public class Controller {
     private MainFrame view;
@@ -26,7 +26,7 @@ public class Controller {
 
     /**
      * Creates the controller, opens the main window, leads menu items and sets the initial state of the buttons.
-     * @author Yehor och Linus
+     * @author Yehor
     */
     public Controller() {
         view = new MainFrame(1000, 500, this);
@@ -38,7 +38,7 @@ public class Controller {
 
     /**
      * Fills the motorcycle and accessory menu with the items that are for sale in the store.
-     * @author Yehor och Linus
+     * @author Yehor
      */
     private void loadMenuItems() {
         mcMenu.add(new Motorcycles("The shy guy", 350, MCTypes.Naked, Colors.black, Colors.black));
@@ -69,7 +69,7 @@ public class Controller {
      * Converts a list of orders into an array of strings. 
      * @param orders
      * @return a string array of orders
-     * @author Yehor och Linus
+     * @author Yehor
      */
     private String[] orderListToStrings(ArrayList<Order> orders) {
         String[] result = new String[orders.size()];
@@ -85,7 +85,7 @@ public class Controller {
      * Gets called when a button is pressed in the GUI.
      * Depending on button type, calls a specific method.
      * @param button
-     * @author Yehor och Linus
+     * @author Yehor
      */
     public void buttonPressed(ButtonType button){
 
@@ -124,7 +124,7 @@ public class Controller {
      * Adds the selected item in the left menu to the current order, recalculates the total cost and updates the right panel.
      * Nothing happens if no row is selected.
      * @param selectionIndex
-     * @author Yehor och Linus
+     * @author Yehor
      */
     public void addItemToOrder(int selectionIndex) {
 
@@ -151,7 +151,7 @@ public class Controller {
     /**
      * Shows the items and the total cost of the order selected in the order history in the right panel. Only works when the left menu is the order history.
      * @param selectionIndex
-     * @author Yehor och Linus
+     * @author Linus
      */
     public void viewSelectedOrder(int selectionIndex){
         if ((selectionIndex != -1) && currentLeftMenu==ButtonType.OrderHistory){
@@ -167,7 +167,7 @@ public class Controller {
 
     /**
      * Switches the left panel to show the motorcycle menu when the motorcycle button is pressed.
-     * @author Yehor och Linus
+     * @author Linus
      */
     public void setToMotorcycleMenu() {
         currentLeftMenu = ButtonType.Motorcycles;
@@ -182,7 +182,7 @@ public class Controller {
 
     /**
      * Switches the left panel to show the accessories menu when the accessories button gets pressed.
-     * @author Yehor och Linus
+     * @author Yehor
      */
     public void setToAccessoriesMenu() {
         currentLeftMenu = ButtonType.Accessories;
@@ -197,7 +197,7 @@ public class Controller {
 
     /**
      * Switches the left panel to show the order history and updates the right panel accordingly.
-     * @author Yehor och Linus
+     * @author Linus
      */
     public void setToOrderHistoryMenu() {
         currentLeftMenu = ButtonType.OrderHistory;
@@ -217,7 +217,7 @@ public class Controller {
 
     /**
      * Opens the window where the use can create a custom motorcycle. 
-     * @author Yehor och Linus
+     * @author Yehor
      */
     public void addNewMotorcycle() {
         newBikeType = new CustomBikeFrame(this);
@@ -228,7 +228,7 @@ public class Controller {
     /**
      * Places the current order by moving the items in the current order into a new object which is then added to the order history.
      * Lastly clears the current order values as if nothing is selected.
-     * @author Yehor och Linus
+     * @author Linus
      */
     public void placeOrder() {
 
@@ -252,6 +252,4 @@ public class Controller {
         currentOrderArray.clear();
 
     }
-
-
 }

@@ -33,7 +33,7 @@ public abstract class Items {
 
     /**
      * Sets the name of the product with a tenary operator.
-     * @param prdouctName sets the current instance productName to its new value. If it's null becomes String "Not set".
+     * @param productName sets the current instance productName to its new value. If it's null becomes String "Not set".
      * @author Linus
     */
     public void setProductName(String productName) {
@@ -42,7 +42,7 @@ public abstract class Items {
 
     /** 
      * Returns price
-     * @return the product name.
+     * @return the items price.
      * @author Linus
     */
     public int getPrice() {
