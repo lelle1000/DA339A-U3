@@ -14,16 +14,13 @@ public class Controller {
     private ArrayList<Items> mcMenu = new ArrayList<>();
     private ArrayList<Items> accessoriesMenu = new ArrayList<>();
     private ArrayList<Items> currentOrderArray = new ArrayList<>();
+    private ArrayList<Order> orderHistory = new ArrayList<>();
     private double costCurrentOrder = 0;
 
     private int nbrOfOrders = 0;
 
-    private String [] orderHistoryMenuString; // for test purposes only
-    private String [] order1Simulation; // for test purposes only
-
     public Controller() {
         view = new MainFrame(1000, 500, this);
-        loadStringTestValues(); //for test purposes - remove when not needed more
         loadMenuItems();
         view.enableAllButtons();
         view.disableAddMenuButton();
@@ -40,26 +37,21 @@ public class Controller {
         accessoriesMenu.add(new Accessories("Hjälm", 2100));
     };
 
-    //This method is only used for test purposes - remove when no longer needed
-    private void loadStringTestValues() {
-        orderHistoryMenuString = new String[10];
-        order1Simulation = new String[10];
-
-        orderHistoryMenuString[0] = "order1: kostnad:100";
-        orderHistoryMenuString[1] = "order2: kostand:200";
-
-        order1Simulation[0] = "Order 1";
-        order1Simulation[1] = "mc1 Pris1";
-        order1Simulation[2] = "mc2 Pris2";
-        order1Simulation[3] = "Hjälm Pris11";
-
-    }
 
     private String[] itemListToStrings(ArrayList<Items> items) {
         String[] result = new String[items.size()];
 
         for (int i = 0; i < items.size(); i++) {
             result[i] = items.get(i).toString();
+        }
+        return result;
+    }
+
+    private String[] orderListToStrings(ArrayList<Order> orders) {
+        String[] result = new String[orders.size()];
+
+        for (int i = 0; i < orders.size(); i++) {
+            result[i] = orders.get(i).toString();
         }
         return result;
     }
@@ -124,9 +116,13 @@ public class Controller {
     public void viewSelectedOrder(int selectionIndex){
         System.out.println("Index selection left panel: " + selectionIndex); //for test purposes  - remove when not needed
 
+        Order currentOrderObject = orderHistory.get(selectionIndex);
+        String[] stringfiedItemList = new String[currentOrderObject.getitems().size()];
+        stringfiedItemList = itemListToStrings(currentOrderObject.getitems());
+        
         if ((selectionIndex != -1) && currentLeftMenu==ButtonType.OrderHistory){
-            costCurrentOrder = 100; //for test purposes - replace with calculation of cost when how orders are handled is implemented in model
-            view.populateRightPanel(order1Simulation); //update left panel with order details - this takes a shortcut in updating the entire information in the panel not just adds to the end
+            costCurrentOrder = currentOrderObject.calculateCost();
+            view.populateRightPanel(stringfiedItemList); //update left panel with order details - this takes a shortcut in updating the entire information in the panel not just adds to the end
             view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
         }
     }
@@ -155,8 +151,15 @@ public class Controller {
 
     public void setToOrderHistoryMenu() {
         currentLeftMenu = ButtonType.OrderHistory;
+
+        String[] orderListTitles = new String[orderHistory.size()];
+
+        for (int i = 0; i < orderHistory.size(); i++) {
+            orderListTitles[i] = "Order: " + orderHistory.get(i).getOrderId() + ", Pris: " + orderHistory.get(i).calculateCost() + "kr";
+        }
+
         view.clearRightPanel();
-        view.populateLeftPanel(orderHistoryMenuString);
+        view.populateLeftPanel(orderListTitles);
         view.enableAllButtons();
         view.disableAddMenuButton();
         view.disableOrderButton();
@@ -169,15 +172,28 @@ public class Controller {
     }
 
     public void placeOrder() {
+
+        if (currentOrderArray.size() == 0) {
+            return;
+        }
+
         System.out.println("Pressed Order to create a new order"); //for test purposes - remove when not needed more
+        nbrOfOrders++;
 
         Order newOrder = new Order(nbrOfOrders);
+        for (int i = 0; i < currentOrderArray.size(); i++) {
+            newOrder.additem(currentOrderArray.get(i));
+        }
+
+        orderHistory.add(newOrder);
 
         view.clearRightPanel(); //Removes information from right panel in GUI
         view.setTextCostLabelRightPanel("TOTAL COST: " + costCurrentOrder);
         view.enableAllButtons();
         view.disableAddMenuButton();
         view.disableViewSelectedOrderButton();
+        currentOrderArray.clear();
+        
     }
 
 

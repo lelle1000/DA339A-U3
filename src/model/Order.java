@@ -11,6 +11,14 @@ public class Order {
         this.items = new ArrayList<>();
     }
 
+    public ArrayList<Items> getitems() {
+        return items;
+    }
+
+    public int getOrderId() {
+        return orderId;
+    }
+
     public void additem(Items item) {
         if (item != null) {
             items.add(item);
