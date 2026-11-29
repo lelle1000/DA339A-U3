@@ -159,9 +159,9 @@ public class Controller {
             Order currentOrderObject = orderHistory.get(selectionIndex);
             String[] stringifiedItemList = itemListToStrings(currentOrderObject.getItems());
 
-            costCurrentOrder = currentOrderObject.calculateCost();
+            double selectedOrderCost = currentOrderObject.calculateCost();
             view.populateRightPanel(stringifiedItemList); //update left panel with order details - this takes a shortcut in updating the entire information in the panel not just adds to the end
-            view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
+            view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(selectedOrderCost)); //set the text to show cost of current order
         }
     }
 
