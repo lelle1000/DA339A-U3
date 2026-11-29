@@ -101,7 +101,7 @@ public class Motorcycles extends Items {
         Colors color2 = getColor2();
         int price = calculatePrice();
 
-        return name + ", storlek: " + cc + "cc, " + "typ: " + type + ", " + color1 + ", " + color2 + ", " + "Pris: " + price + "kr"; 
+        return name + ", size: " + cc + "cc, " + "type: " + type + ", " + color1 + ", " + color2 + ", " + "price: " + price + "kr"; 
     }
 
 

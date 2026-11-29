@@ -11,7 +11,7 @@ public class Order {
         this.items = new ArrayList<>();
     }
 
-    public ArrayList<Items> getitems() {
+    public ArrayList<Items> getItems() {
         return items;
     }
 
