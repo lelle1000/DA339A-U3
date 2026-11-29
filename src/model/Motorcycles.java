@@ -80,15 +80,15 @@ public class Motorcycles extends Items {
 
         switch (color) {
             case black:
-                return 3000;
+                return color.getPrice();
             case white:
-                return 2500;
+                return color.getPrice();
             case green:
-                return 2000;
+                return color.getPrice();
             case pink:
-                return 1500;
+                return color.getPrice();
             default:
-                return 0;
+                return color.getPrice();
         }
     }
 

@@ -30,7 +30,7 @@ public class Controller {
     private void loadMenuItems() {
         mcMenu.add(new Motorcycles("The shy guy", 350, MCTypes.Naked, Colors.black, Colors.black));
         mcMenu.add(new Motorcycles("The Bruiser", 500, MCTypes.Cruiser, Colors.green, Colors.white));
-        mcMenu.add(new Motorcycles("Plain", 800, MCTypes.Touring, Colors.uncolored, Colors.black));
+        mcMenu.add(new Motorcycles("Plain", 800, MCTypes.Touring, Colors.uncolored, Colors.uncolored));
 
         accessoriesMenu.add(new Accessories("Sidoväska", 600));
         accessoriesMenu.add(new Accessories("Handskar", 950));
@@ -91,7 +91,6 @@ public class Controller {
     }
 
     public void addItemToOrder(int selectionIndex) {
-        System.out.println("Index selection left panel: " + selectionIndex); //for test purposes  - remove when not needed
 
         if (selectionIndex != -1){ // if something is selected in the left menu list
             switch (currentLeftMenu) { //This might need to change depending on architecture
@@ -114,13 +113,12 @@ public class Controller {
     }
 
     public void viewSelectedOrder(int selectionIndex){
-        System.out.println("Index selection left panel: " + selectionIndex); //for test purposes  - remove when not needed
-
-        Order currentOrderObject = orderHistory.get(selectionIndex);
-        String[] stringfiedItemList = new String[currentOrderObject.getitems().size()];
-        stringfiedItemList = itemListToStrings(currentOrderObject.getitems());
-        
         if ((selectionIndex != -1) && currentLeftMenu==ButtonType.OrderHistory){
+
+            Order currentOrderObject = orderHistory.get(selectionIndex);
+            String[] stringfiedItemList = new String[currentOrderObject.getitems().size()];
+            stringfiedItemList = itemListToStrings(currentOrderObject.getitems());
+
             costCurrentOrder = currentOrderObject.calculateCost();
             view.populateRightPanel(stringfiedItemList); //update left panel with order details - this takes a shortcut in updating the entire information in the panel not just adds to the end
             view.setTextCostLabelRightPanel("Total cost of order: " + String.valueOf(costCurrentOrder)); //set the text to show cost of current order
@@ -193,7 +191,7 @@ public class Controller {
         view.disableAddMenuButton();
         view.disableViewSelectedOrderButton();
         currentOrderArray.clear();
-        
+
     }
 
 
