@@ -45,7 +45,7 @@ public class Motorcycles extends Items {
     }
 
     @Override
-    public double calculatePrice() {
+    public int calculatePrice() {
         int color1PriceDifference = colorCost(color1);
         int color2PriceDifference = colorCost(color2);
         int typeCost = 0;
@@ -70,7 +70,7 @@ public class Motorcycles extends Items {
             }
         }
 
-        return (double) color1PriceDifference + color2PriceDifference + typeCost + (enginePricePerCC * getEngineSizeInCC());
+        return color1PriceDifference + color2PriceDifference + typeCost + (enginePricePerCC * getEngineSizeInCC());
     };
 
     private int colorCost(Colors color) {
@@ -99,9 +99,9 @@ public class Motorcycles extends Items {
         MCTypes type = getType();
         Colors color1 = getColor1();
         Colors color2 = getColor2();
-        double price = calculatePrice();
+        int price = calculatePrice();
 
-        return name + ", storlek: " + cc + "cc, " + "typ:" + type + ", " + color1 + ", " + color2 + ", " + "Pris: " + price; 
+        return name + ", storlek: " + cc + "cc, " + "typ: " + type + ", " + color1 + ", " + color2 + ", " + "Pris: " + price + "kr"; 
     }
 
 

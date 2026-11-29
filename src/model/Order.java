@@ -27,13 +27,4 @@ public class Order {
         return totalCost;
     }
 
-    public String[] getOrderItemsAsStrings() {
-        String[] itemsArray = new String[items.size()];
-
-        for(int i = 0; i < items.size(); i++) {
-            itemsArray[i] = items.get(i).toString();
-        }
-
-        return itemsArray;
-    }
 }

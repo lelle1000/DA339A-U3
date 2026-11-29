@@ -2,9 +2,9 @@ package model;
 
 public abstract class Items {
     private String productName;
-    private double price;
+    private int price;
 
-    public Items(String productName, double price) {
+    public Items(String productName, int price) {
         setProductName(productName);
         setPrice(price);
     }
@@ -17,15 +17,15 @@ public abstract class Items {
         this.productName = (productName == null) ? "Not set" : productName;
     }
 
-    public double getPrice() {
+    public int getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
-        this.price = (price < 0.0) ? 0.0 : price;
+    public void setPrice(int price) {
+        this.price = (price < 0) ? 0 : price;
     }
 
-    public abstract double calculatePrice();
+    public abstract int calculatePrice();
 
     @Override
     public String toString() {

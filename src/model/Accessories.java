@@ -1,17 +1,17 @@
 package model;
 
 public class Accessories extends Items {
-    public Accessories(String productName, double price) {
+    public Accessories(String productName, int price) {
         super(productName, price);
     }
 
     @Override 
-    public double calculatePrice() {
+    public int calculatePrice() {
         return getPrice();
     }
 
     @Override
     public String toString() {
-        return getProductName() + ", " + calculatePrice();
+        return getProductName() + ", " + calculatePrice() + "kr";
     }
 }
