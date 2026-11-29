@@ -108,21 +108,21 @@ public class Motorcycles extends Items {
         int enginePricePerCC = 30;
 
         if(getType() != null) {
-            switch (getType() ) {
+            switch (getType()) {
             case Naked:
-                typeCost = 75000;
+                typeCost = getType().getPrice();
                 break;
             case Cruiser:
-                typeCost = 120000;
+                typeCost = getType().getPrice();
                 break;
             case Sporting:
-                typeCost = 80000;
+                typeCost = getType().getPrice();
                 break;
             case Touring:
-                typeCost = 150000;
+                typeCost = getType().getPrice();
                 break;
             default:
-                typeCost = 50000;
+                typeCost = getType().getPrice();
             }
         }
 
