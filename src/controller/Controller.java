@@ -66,22 +66,6 @@ public class Controller {
     }
 
     /**
-     * Converts a list of orders into an array of strings. 
-     * @param orders
-     * @return a string array of orders
-     * @author Yehor
-     */
-    private String[] orderListToStrings(ArrayList<Order> orders) {
-        String[] result = new String[orders.size()];
-
-        for (int i = 0; i < orders.size(); i++) {
-            result[i] = orders.get(i).toString();
-        }
-        return result;
-    }
-
-
-    /**
      * Gets called when a button is pressed in the GUI.
      * Depending on button type, calls a specific method.
      * @param button
