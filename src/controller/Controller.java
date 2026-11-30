@@ -189,7 +189,7 @@ public class Controller {
         String[] orderListTitles = new String[orderHistory.size()];
 
         for (int i = 0; i < orderHistory.size(); i++) {
-            orderListTitles[i] = "Order: " + orderHistory.get(i).getOrderId() + ", Pris: " + orderHistory.get(i).calculateCost() + "kr";
+            orderListTitles[i] = "Order: " + orderHistory.get(i).getOrderId() + ", Price: " + orderHistory.get(i).calculateCost() + "kr";
         }
 
         view.clearRightPanel();
