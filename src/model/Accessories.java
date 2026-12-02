@@ -35,6 +35,6 @@ public class Accessories extends Items {
      */
     @Override
     public String toString() {
-        return getProductName() + ", " + calculatePrice() + "kr";
+        return productName + ", " + price + "kr";
     }
 }

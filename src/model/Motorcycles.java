@@ -5,7 +5,6 @@ package model;
  * @author Linus
  */
 public class Motorcycles extends Items {
-    
     private MCTypes type;
     private Colors color1;
     private Colors color2;
@@ -23,7 +22,8 @@ public class Motorcycles extends Items {
     public Motorcycles(String productName, int engineSizeInCC, MCTypes type, Colors color1, Colors color2) {
         super(productName, 0);
         setType(type);
-        setColors(color1, color2);
+        setColors1(color1);
+        setColors2(color2);
         setEngineSizeInCC(engineSizeInCC);
         setPrice(calculatePrice());
     }
@@ -70,8 +70,11 @@ public class Motorcycles extends Items {
      * @param color2 the second color. If null, enum uncolored from @Colors is used.
      * @author Linus
      */
-    public void setColors (Colors color1, Colors color2) {
+    public void setColors1 (Colors color1) {
         this.color1 = (color1 == null) ? Colors.uncolored : color1;
+    }
+
+    public void setColors2 (Colors color2) {
         this.color2 = (color2 == null) ? Colors.uncolored : color2;
     }
 
@@ -161,14 +164,7 @@ public class Motorcycles extends Items {
      */
     @Override
     public String toString() {
-        String name = getProductName();
-        int cc = getEngineSizeInCC();
-        MCTypes type = getType();
-        Colors color1 = getColor1();
-        Colors color2 = getColor2();
-        int price = calculatePrice();
-
-        return name + ", size: " + cc + "cc, " + "type: " + type + ", " + color1 + ", " + color2 + ", " + "price: " + price + "kr"; 
+        return productName + ", size: " + engineSizeInCC + "cc, " + "type: " + type + ", " + color1 + ", " + color2 + ", " + "price: " + price + "kr"; 
     }
 
 

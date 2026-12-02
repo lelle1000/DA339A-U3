@@ -8,8 +8,8 @@ package model;
  * @author Linus
 */
 public abstract class Items {
-    private String productName;
-    private int price;
+    protected String productName;
+    protected int price;
 
     /** 
      * Constructor that creates a new item.
