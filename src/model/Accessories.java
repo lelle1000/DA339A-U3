@@ -27,14 +27,4 @@ public class Accessories extends Items {
     public int calculatePrice() {
         return getPrice();
     }
-
-    /**
-     * Returns stringified representation of accessory data
-     * @return the name and price
-     * @author Yehor
-     */
-    @Override
-    public String toString() {
-        return productName + ", " + price + "kr";
-    }
 }

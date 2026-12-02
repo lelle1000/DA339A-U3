@@ -164,7 +164,7 @@ public class Motorcycles extends Items {
      */
     @Override
     public String toString() {
-        return productName + ", size: " + engineSizeInCC + "cc, " + "type: " + type + ", " + color1 + ", " + color2 + ", " + "price: " + price + "kr"; 
+        return super.toString() + ", size: " + engineSizeInCC + "cc, " + "type: " + type + ", " + color1 + ", " + color2; 
     }
 
 

@@ -8,8 +8,8 @@ package model;
  * @author Linus
 */
 public abstract class Items {
-    protected String productName;
-    protected int price;
+    private String productName;
+    private int price;
 
     /** 
      * Constructor that creates a new item.
@@ -72,7 +72,7 @@ public abstract class Items {
     */
     @Override
     public String toString() {
-        return productName;
+        return productName + ", price: " + price + "kr";
     }
 
 }
